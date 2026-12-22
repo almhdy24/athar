@@ -12,7 +12,7 @@ public partial class App : Application
 
     private static void OnUnhandled(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
-        MessageBox.Show("حدث خطأ غير متوقع:\n" + e.Exception.Message, "أثر",
+        MessageBox.Show("واجه أثر خطأً غير متوقع:\n" + e.Exception.Message, "أثر",
             MessageBoxButton.OK, MessageBoxImage.Error, MessageBoxResult.OK, MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign);
         e.Handled = true;
     }

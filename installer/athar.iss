@@ -61,7 +61,7 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 [CustomMessages]
 ar.LaunchAfter=تشغيل أثر الآن
 en.LaunchAfter=Launch Athar now
-ar.AppComment=استرجاع الملفات المحذوفة بأمان (قراءة فقط من القرص المصدر)
+ar.AppComment=استرجاع الملفات المحذوفة دون الكتابة على القرص الذي حُذفت منه
 en.AppComment=Safe, read-only deleted-file recovery
 ar.WebsiteLink=موقع Elmahdi Dev
 en.WebsiteLink=Elmahdi Dev website

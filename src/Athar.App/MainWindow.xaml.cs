@@ -40,7 +40,7 @@ public partial class MainWindow : Window
     {
         if (_vm.Step is Step.Scanning or Step.Recovering)
         {
-            var r = MessageBox.Show("العملية ما زالت جارية. هل تريد الإغلاق؟", "أثر", MessageBoxButton.YesNo, MessageBoxImage.Question,
+            var r = MessageBox.Show("لم تنتهِ العملية بعد. هل تريد إغلاق أثر الآن؟", "أثر", MessageBoxButton.YesNo, MessageBoxImage.Question,
                 MessageBoxResult.No, MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign);
             if (r != MessageBoxResult.Yes) { e.Cancel = true; return; }
         }
