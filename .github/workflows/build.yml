@@ -1,0 +1,56 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore src/Athar.App/Athar.App.csproj
+
+      - name: Build everything (Release)
+        run: |
+          dotnet build src/Athar.App/Athar.App.csproj -c Release --no-restore
+          dotnet build tests/Athar.Tests/Athar.Tests.csproj -c Release
+          dotnet build src/Athar.Cli/Athar.Cli.csproj -c Release
+
+      - name: Unit tests
+        run: dotnet tests/Athar.Tests/bin/Release/net8.0/Athar.Tests.dll
+
+      - name: Publish single-file exe
+        run: >
+          dotnet publish src/Athar.App/Athar.App.csproj -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:DebugType=none -o publish
+
+      - name: Checksum
+        shell: pwsh
+        run: |
+          Get-FileHash publish/Athar.exe -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  Athar.exe" } | Set-Content publish/Athar.exe.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Athar-win-x64
+          path: |
+            publish/Athar.exe
+            publish/Athar.exe.sha256
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            publish/Athar.exe
+            publish/Athar.exe.sha256

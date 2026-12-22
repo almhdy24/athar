@@ -1,0 +1,23 @@
+# build output
+bin/
+obj/
+publish/
+dist/
+installer/Output/
+*.user
+.vs/
+.vscode/
+*.swp
+# test fixtures / disk images / e2e scratch (never commit)
+*.img
+*.vhd
+*.vhdx
+*.iso
+*.dd
+*.raw
+athar_e2e/
+out_*/
+TestResults/
+# python
+__pycache__/
+*.pyc
