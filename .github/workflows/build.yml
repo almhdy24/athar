@@ -36,6 +36,15 @@ jobs:
         run: dotnet tests/Athar.Tests/bin/Release/net8.0/Athar.Tests.dll
       - name: End-to-end (real NTFS images, needs root for loop mounts)
         run: sudo env "PATH=$PATH" "DOTNET_ROOT=$DOTNET_ROOT" "$(which python)" tools/run_e2e.py "$RUNNER_TEMP/athar_e2e"
+      - name: Demo disk image for screenshots (real NTFS, files deleted)
+        run: |
+          sudo env "PATH=$PATH" "$(which python)" tools/make_fixture.py "$RUNNER_TEMP/demo" demo
+          sudo chmod -R a+rX "$RUNNER_TEMP/demo"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-image
+          path: ${{ runner.temp }}/demo/demo.img
+          retention-days: 3
 
   windows:
     runs-on: windows-latest
@@ -116,6 +125,34 @@ jobs:
         with:
           name: Athar-${{ steps.ver.outputs.version }}-win-x64
           path: dist/*
+
+  # Real screenshots: the published exe scans the demo NTFS image and recovers from it, rendering each step.
+  screenshots:
+    if: github.event_name != 'pull_request'
+    needs: [e2e-linux, windows]
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+      - name: Run the screenshot tour
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem art -Recurse -Filter Athar.exe | Select-Object -First 1
+          $img = Get-ChildItem art -Recurse -Filter demo.img | Select-Object -First 1
+          New-Item -ItemType Directory -Force shots | Out-Null
+          $p = Start-Process $exe.FullName -ArgumentList '--screenshots', "$PWD\shots", $img.FullName, 'C:\Recovered' -PassThru
+          if (-not $p.WaitForExit(600000)) { $p.Kill(); throw 'tour timed out' }
+          Get-ChildItem shots | Format-Table Name, Length
+          if (Test-Path shots/tour-error.txt) { Get-Content shots/tour-error.txt; throw 'tour failed' }
+          if ($p.ExitCode -ne 0) { throw "exit code $($p.ExitCode)" }
+          Get-ChildItem C:\Recovered -Recurse -File | Select-Object -First 30 | Format-Table FullName, Length
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: shots/*
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')

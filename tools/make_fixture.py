@@ -11,6 +11,7 @@ scenarios:
   wipemft    basic, then the MFT records of the deleted files are zeroed (forces carving)
   many       thousands of small files (MFT growth), half deleted
   format     basic, then the volume is quick-formatted (fresh empty MFT), data clusters untouched
+  demo       realistic-looking files (drawn photos, documents) for README screenshots; some space overwritten
 """
 import hashlib, io, json, os, random, shutil, sqlite3, struct, subprocess, sys, time, zipfile
 
@@ -61,6 +62,51 @@ def make_png(path, w=500, h=400, seed=2):
     rnd = random.Random(seed)
     img = Image.frombytes("RGB", (w, h), bytes(rnd.getrandbits(8) for _ in range(w * h * 3)))
     img.save(path, "PNG")
+
+
+def make_photo(path, kind, seed, w=1600, h=1067):
+    """A picture that looks like a photo (drawn with Pillow), for the demo/screenshot fixture."""
+    from PIL import Image, ImageDraw, ImageFilter
+    rnd = random.Random(seed)
+    img = Image.new("RGB", (w, h))
+    d = ImageDraw.Draw(img)
+    skies = {"sunset": ((255, 170, 90), (120, 60, 140)), "beach": ((120, 190, 240), (230, 245, 255)),
+             "mountain": ((90, 150, 220), (210, 230, 250)), "night": ((10, 20, 60), (60, 40, 110))}
+    top, bot = skies[kind]
+    for y in range(h):
+        t = y / h
+        d.line([(0, y), (w, y)], fill=tuple(int(top[i] + (bot[i] - top[i]) * t) for i in range(3)))
+    if kind in ("sunset", "beach"):
+        sx, sy, r = rnd.randint(w // 4, 3 * w // 4), int(h * 0.42), 90
+        d.ellipse([sx - r, sy - r, sx + r, sy + r], fill=(255, 235, 150) if kind == "sunset" else (255, 250, 220))
+        sea = (30, 90, 140) if kind == "sunset" else (20, 130, 170)
+        d.rectangle([0, int(h * 0.55), w, int(h * 0.8)], fill=sea)
+        d.rectangle([0, int(h * 0.8), w, h], fill=(225, 200, 150))
+        for _ in range(40):
+            y = rnd.randint(int(h * 0.56), int(h * 0.79)); x = rnd.randint(0, w)
+            d.line([(x, y), (x + rnd.randint(40, 160), y)], fill=(200, 220, 235), width=2)
+    elif kind == "mountain":
+        for layer, col in enumerate(((110, 120, 140), (70, 90, 80), (40, 70, 50))):
+            base = int(h * (0.55 + 0.12 * layer))
+            pts = [(0, h)]
+            x = 0
+            while x <= w:
+                pts.append((x, base - rnd.randint(60, 260 - 50 * layer))); x += rnd.randint(120, 260)
+            pts += [(w, base - 80), (w, h)]
+            d.polygon(pts, fill=col)
+    else:
+        for _ in range(250):
+            x, y = rnd.randint(0, w), rnd.randint(0, int(h * 0.7))
+            d.point((x, y), fill=(255, 255, 230))
+        d.ellipse([w * 0.7, h * 0.15, w * 0.7 + 120, h * 0.15 + 120], fill=(245, 240, 210))
+        for i in range(14):
+            x0 = i * w // 14; bh = rnd.randint(int(h * 0.2), int(h * 0.5))
+            d.rectangle([x0, h - bh, x0 + w // 14 - 8, h], fill=(25, 25, 40))
+            for _ in range(12):
+                wx, wy = rnd.randint(x0 + 6, x0 + w // 14 - 20), rnd.randint(h - bh + 10, h - 20)
+                d.rectangle([wx, wy, wx + 8, wy + 12], fill=(255, 210, 120))
+    img = img.filter(ImageFilter.GaussianBlur(1.2))
+    img.save(path, "JPEG", quality=90)
 
 
 def make_pdf(path, pages=40, seed=3):
@@ -206,6 +252,44 @@ def main():
         umount()
         json.dump(manifest, open(MANIFEST, "w"), ensure_ascii=False, indent=1)
         print("ok", IMG, "frag n=", n)
+        return
+
+    if SCEN == "demo":
+        build(128)
+        base = MNT
+        V = []
+        for d in ["صور/رحلة الشاطئ", "صور/العائلة", "المستندات/الجامعة", "المستندات/العمل", "فيديو", "keep"]:
+            os.makedirs(f"{base}/{d}", exist_ok=True)
+        files = [
+            ("صور/رحلة الشاطئ/غروب الشمس.jpg", lambda p: make_photo(p, "sunset", 1)),
+            ("صور/رحلة الشاطئ/البحر.jpg", lambda p: make_photo(p, "beach", 2)),
+            ("صور/رحلة الشاطئ/IMG_2041.jpg", lambda p: make_photo(p, "beach", 3)),
+            ("صور/العائلة/الجبل.jpg", lambda p: make_photo(p, "mountain", 4)),
+            ("صور/العائلة/المدينة ليلاً.jpg", lambda p: make_photo(p, "night", 5)),
+            ("صور/العائلة/IMG_2050.jpg", lambda p: make_photo(p, "mountain", 6)),
+            ("المستندات/الجامعة/مشروع التخرج.pdf", lambda p: make_pdf(p, 30, 7)),
+            ("المستندات/الجامعة/بحث.docx", lambda p: make_docx(p, 8)),
+            ("المستندات/العمل/تقرير المبيعات.pdf", lambda p: make_pdf(p, 12, 9)),
+            ("المستندات/العمل/عقد العمل.docx", lambda p: make_docx(p, 10)),
+            ("المستندات/العمل/أرقام مهمة.txt", lambda p: write_text(p, "ملاحظات قصيرة\n")),
+            ("فيديو/عيد ميلاد.mp4", lambda p: make_mp4(p, 4)),
+            ("المستندات/أرشيف.7z", lambda p: make_7z(p, 11)),
+            ("صور/IMG_1999.jpg", lambda p: make_photo(p, "sunset", 12)),
+            ("صور/IMG_2000.jpg", lambda p: make_photo(p, "night", 13)),
+        ]
+        for rel, fn in files:
+            fn(f"{base}/{rel}"); V.append(rel)
+        make_photo(f"{base}/keep/still_here.jpg", "beach", 40)
+        for rel in V:
+            p = f"{base}/{rel}"
+            manifest["victims"]["\\" + rel.replace("/", "\\")] = sha(p)
+        for rel in V:
+            os.remove(f"{base}/{rel}")
+        # some new data lands on freed clusters, so the chance ratings are honestly mixed
+        make_random(f"{base}/keep/new_download.bin", 900 * 1024, 77)
+        umount()
+        json.dump(manifest, open(MANIFEST, "w"), ensure_ascii=False, indent=1)
+        print("ok", IMG, "demo")
         return
 
     build(128)

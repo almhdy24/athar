@@ -13,8 +13,10 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        _vm = new MainViewModel(new WindowsPlatform());
+        TourArgs? tour = TourArgs.Parse(Environment.GetCommandLineArgs());
+        _vm = new MainViewModel(tour != null ? new TourPlatform(tour) : new WindowsPlatform());
         DataContext = _vm;
+        if (tour != null) Loaded += async (_, _) => await RunTourAsync(tour);
         VersionText.Text = "الإصدار " + AppVersion();
     }
 
