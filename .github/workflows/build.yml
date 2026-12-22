@@ -50,6 +50,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -60,7 +62,12 @@ jobs:
         shell: pwsh
         run: |
           if ($env:GITHUB_REF -like 'refs/tags/v*') { $v = $env:GITHUB_REF_NAME.Substring(1) }
-          else { $v = "0.0.$env:GITHUB_RUN_NUMBER" }
+          else {
+            # untagged build: "<last tag>-dev.<run>" (or 0.0.0-dev.<run> before the first tag)
+            $last = git describe --tags --abbrev=0 --match 'v[0-9]*' 2>$null
+            $base = if ($last) { $last.Substring(1) -replace '[-+].*$','' } else { '0.0.0' }
+            $v = "$base-dev.$env:GITHUB_RUN_NUMBER"
+          }
           $num = ($v -split '[-+]')[0]
           if ($num -notmatch '^\d+\.\d+\.\d+$') { throw "Tag must look like v1.2.3 (got $v)" }
           "version=$v" >> $env:GITHUB_OUTPUT

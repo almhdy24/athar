@@ -66,7 +66,7 @@ public partial class MainWindow
             {
                 CategoryList.SelectedItem = images;
                 await Settle(800);
-                FocusFirst(s => s.Chance == Chance.High && s.Name.Contains("غروب"));
+                FocusFirst(s => s.Chance == Chance.High && s.Name.Contains("البحر"));
                 await Settle(1200);
                 Snap(a, "04-filter-images");
                 CategoryList.SelectedIndex = 0;

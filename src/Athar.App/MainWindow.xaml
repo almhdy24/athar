@@ -219,9 +219,9 @@
       <!-- list + side panel -->
       <Grid Grid.Row="2">
         <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="170"/>
+          <ColumnDefinition Width="160"/>
           <ColumnDefinition Width="*"/>
-          <ColumnDefinition Width="300"/>
+          <ColumnDefinition Width="280"/>
         </Grid.ColumnDefinitions>
 
         <ListBox Grid.Column="0" ItemsSource="{Binding Results.Categories}" SelectionChanged="OnCategoryChanged" x:Name="CategoryList"
@@ -229,7 +229,7 @@
           <ListBox.ItemTemplate>
             <DataTemplate>
               <DockPanel Margin="4,4">
-                <TextBlock DockPanel.Dock="Left" Text="{Binding Count}" Style="{StaticResource Muted}" Margin="8,0,0,0"/>
+                <TextBlock DockPanel.Dock="Left" Text="{Binding Count}" Style="{StaticResource Muted}" Margin="10,0,10,0"/>
                 <TextBlock Text="{Binding Name}"/>
               </DockPanel>
             </DataTemplate>
@@ -245,20 +245,20 @@
                       AutomationProperties.Name="قائمة الملفات المحذوفة">
               <ListView.View>
                 <GridView>
-                  <GridViewColumn Width="44">
+                  <GridViewColumn Width="40">
                     <GridViewColumn.CellTemplate>
                       <DataTemplate>
                         <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}" IsEnabled="{Binding CanSelect}" HorizontalAlignment="Center"/>
                       </DataTemplate>
                     </GridViewColumn.CellTemplate>
                   </GridViewColumn>
-                  <GridViewColumn Width="250">
+                  <GridViewColumn Width="215">
                     <GridViewColumnHeader Tag="Name" Content="الاسم"/>
                     <GridViewColumn.CellTemplate>
                       <DataTemplate><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/></DataTemplate>
                     </GridViewColumn.CellTemplate>
                   </GridViewColumn>
-                  <GridViewColumn Width="150">
+                  <GridViewColumn Width="125">
                     <GridViewColumnHeader Tag="Chance" Content="فرصة الاستعادة"/>
                     <GridViewColumn.CellTemplate>
                       <DataTemplate>
@@ -268,19 +268,19 @@
                       </DataTemplate>
                     </GridViewColumn.CellTemplate>
                   </GridViewColumn>
-                  <GridViewColumn Width="90">
+                  <GridViewColumn Width="85">
                     <GridViewColumnHeader Tag="Size" Content="الحجم"/>
                     <GridViewColumn.CellTemplate>
                       <DataTemplate><TextBlock Text="{Binding SizeText}"/></DataTemplate>
                     </GridViewColumn.CellTemplate>
                   </GridViewColumn>
-                  <GridViewColumn Width="110">
+                  <GridViewColumn Width="100">
                     <GridViewColumnHeader Tag="Date" Content="التاريخ"/>
                     <GridViewColumn.CellTemplate>
                       <DataTemplate><TextBlock Text="{Binding DateText}"/></DataTemplate>
                     </GridViewColumn.CellTemplate>
                   </GridViewColumn>
-                  <GridViewColumn Width="220">
+                  <GridViewColumn Width="165">
                     <GridViewColumnHeader Content="المجلد الأصلي"/>
                     <GridViewColumn.CellTemplate>
                       <DataTemplate><TextBlock Text="{Binding FolderText}" TextTrimming="CharacterEllipsis" ToolTip="{Binding FolderText}" FlowDirection="LeftToRight" HorizontalAlignment="Right"/></DataTemplate>
@@ -375,7 +375,7 @@
           <ItemsControl.ItemTemplate>
             <DataTemplate>
               <DockPanel Margin="0,3">
-                <TextBlock DockPanel.Dock="Left" Text="{Binding Count}" FontWeight="Bold"/>
+                <TextBlock DockPanel.Dock="Left" Text="{Binding Count}" FontWeight="Bold" MinWidth="28" Margin="0,0,0,0" TextAlignment="Center"/>
                 <TextBlock Text="{Binding Label}"/>
               </DockPanel>
             </DataTemplate>
