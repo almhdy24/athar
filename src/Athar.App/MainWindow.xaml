@@ -38,7 +38,10 @@
         </StackPanel>
         <!-- About: version, publisher, site -->
         <StackPanel Grid.Column="1" VerticalAlignment="Center" AutomationProperties.Name="حول البرنامج">
-          <TextBlock x:Name="VersionText" Style="{StaticResource Muted}" FontSize="13" HorizontalAlignment="Left"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+            <TextBlock Text="الإصدار " Style="{StaticResource Muted}" FontSize="13"/>
+            <TextBlock x:Name="VersionText" Style="{StaticResource Muted}" FontSize="13" FlowDirection="LeftToRight"/>
+          </StackPanel>
           <TextBlock FontSize="13" HorizontalAlignment="Left" Style="{StaticResource Muted}">
             <Run Text="Elmahdi Dev"/><Run Text=" · "/><Hyperlink NavigateUri="https://almhdy24.com" RequestNavigate="OnLinkNavigate"
                        Foreground="{StaticResource Accent}" ToolTip="https://almhdy24.com"><Run Text="almhdy24.com"/></Hyperlink>
@@ -252,7 +255,7 @@
                       </DataTemplate>
                     </GridViewColumn.CellTemplate>
                   </GridViewColumn>
-                  <GridViewColumn Width="215">
+                  <GridViewColumn Width="200">
                     <GridViewColumnHeader Tag="Name" Content="الاسم"/>
                     <GridViewColumn.CellTemplate>
                       <DataTemplate><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/></DataTemplate>
@@ -274,13 +277,13 @@
                       <DataTemplate><TextBlock Text="{Binding SizeText}"/></DataTemplate>
                     </GridViewColumn.CellTemplate>
                   </GridViewColumn>
-                  <GridViewColumn Width="100">
+                  <GridViewColumn Width="135">
                     <GridViewColumnHeader Tag="Date" Content="التاريخ"/>
                     <GridViewColumn.CellTemplate>
-                      <DataTemplate><TextBlock Text="{Binding DateText}"/></DataTemplate>
+                      <DataTemplate><TextBlock Text="{Binding DateText}" TextWrapping="NoWrap" FlowDirection="LeftToRight" HorizontalAlignment="Right"/></DataTemplate>
                     </GridViewColumn.CellTemplate>
                   </GridViewColumn>
-                  <GridViewColumn Width="165">
+                  <GridViewColumn Width="150">
                     <GridViewColumnHeader Content="المجلد الأصلي"/>
                     <GridViewColumn.CellTemplate>
                       <DataTemplate><TextBlock Text="{Binding FolderText}" TextTrimming="CharacterEllipsis" ToolTip="{Binding FolderText}" FlowDirection="LeftToRight" HorizontalAlignment="Right"/></DataTemplate>

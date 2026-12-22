@@ -17,7 +17,7 @@ public partial class MainWindow : Window
         _vm = new MainViewModel(tour != null ? new TourPlatform(tour) : new WindowsPlatform());
         DataContext = _vm;
         if (tour != null) Loaded += async (_, _) => await RunTourAsync(tour);
-        VersionText.Text = "الإصدار " + AppVersion();
+        VersionText.Text = AppVersion();
     }
 
     /// <summary>Product version without the "+commit" suffix the SDK appends to InformationalVersion.</summary>
