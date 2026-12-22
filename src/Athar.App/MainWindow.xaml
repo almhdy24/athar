@@ -360,7 +360,7 @@
             Visibility="{Binding Step, Converter={StaticResource StepVis}, ConverterParameter=Recovering}">
       <StackPanel>
         <TextBlock Text="جارٍ استرجاع الملفات…" Style="{StaticResource H2}"/>
-        <TextBlock Text="{Binding RecoveringName}" Style="{StaticResource Muted}" Margin="0,0,0,14" TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight"/>
+        <TextBlock Text="{Binding RecoveringName}" Style="{StaticResource Muted}" Margin="0,0,0,14" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight"/>
         <ProgressBar Minimum="0" Maximum="1" Value="{Binding RecoveryFraction, Mode=OneWay}" AutomationProperties.Name="تقدّم الاسترجاع"/>
         <TextBlock HorizontalAlignment="Center" Margin="0,14,0,18">
           <Run Text="{Binding RecoveryDone, Mode=OneWay}" FontWeight="Bold"/><Run Text=" / "/><Run Text="{Binding RecoveryTotal, Mode=OneWay}"/>
