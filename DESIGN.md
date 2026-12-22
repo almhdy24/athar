@@ -155,7 +155,7 @@ Real NTFS images created with `mkntfs`, populated through an `ntfs-3g` mount wit
 9. Cancellation and progress reporting.
 Cross-check with `ntfsundelete`/`ntfsinfo` where available as an independent oracle.
 
-What cannot be tested here and is therefore kept tiny and reviewed twice: `RawVolumeSource` (Win32 P/Invoke) and the WPF XAML/code-behind. GitHub Actions workflow builds and publishes the Windows single-file exe; XAML is checked for well-formedness locally.
+What cannot be tested here and is therefore kept tiny and reviewed twice: `RawVolumeSource` (Win32 P/Invoke) and the WPF XAML/code-behind. GitHub Actions builds the Windows single-file exe and installer, and runs the E2E suite on Linux with real NTFS images.
 
 ## 8. Build & delivery
 `dotnet publish src/Athar.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true` produces one portable `Athar.exe` (requires Windows 10 1607+ / 11, x64). Built by `.github/workflows/build.yml` on `windows-latest`. Unsigned executables that open raw disks may trigger SmartScreen/AV heuristics; this is expected and documented.
@@ -176,4 +176,6 @@ Pass 1: run the full test suite and the real-image scenarios. Pass 2: re-audit p
 - Unit tests: 58/58 (45 core + 13 view-model). E2E: all checks passed against an independent Python SHA-256 oracle.
 - Mutation spot checks (torn-record check, run sign extension, same-volume guard, unverifiable-destination guard): each mutant turned tests red; code restored.
 - No write API (FileAccess.Write/ReadWrite, WriteFile, GENERIC_WRITE) appears in IO/Ntfs/Scan/Carving.
-- NOT verified locally: `RawVolumeSource` (Win32) and the WPF app (`Athar.App`) cannot be compiled on Linux (Windows Desktop targeting pack unavailable); XAML was checked for well-formedness only. First CI run on windows-latest is the real compile check; a hardware test on a real USB drive is still required before trusting results.
+- NOT verified locally: `RawVolumeSource` (Win32) and the WPF app (`Athar.App`) cannot be compiled on Linux (Windows Desktop targeting pack unavailable); XAML was checked for well-formedness only.
+- Verified on CI (2026-12-22, GitHub Actions): `Athar.App` (WPF, XAML compile) and `RawVolumeSource` compile on windows-latest with zero errors and no app warnings; 58/58 unit tests pass on both windows-latest and ubuntu-latest; `tools/run_e2e.py` passes on ubuntu-latest against real ntfs-3g images (basic / overwrite / wipemft); the self-contained single-file `Athar.exe` and the Inno Setup installer are built and SHA-256 checksummed on every push.
+- STILL NOT verified: launching the WPF UI and reading a real raw volume on real hardware (CI only compiles it; no interactive or elevated run). A hardware test on a real USB drive is still required before trusting results; the installer has not been run interactively.
