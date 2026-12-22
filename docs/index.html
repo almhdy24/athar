@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أثر — استرجاع الملفات المحذوفة لنظام Windows</title>
-<meta name="description" content="أثر: برنامج مجاني ومفتوح المصدر من Elmahdi Dev لاسترجاع الملفات المحذوفة على Windows بأمان. قراءة فقط من القرص المصدر، واجهة عربية، تحقق صادق بعد الاستعادة.">
+<meta name="description" content="أثر: برنامج مجاني ومفتوح المصدر لاسترجاع الملفات المحذوفة على Windows، بواجهة عربية. لا يكتب شيئاً على قرصك، ويخبرك بصدق ما يمكن إنقاذه.">
 <meta property="og:title" content="أثر — استرجاع الملفات المحذوفة">
-<meta property="og:description" content="مجاني، مفتوح المصدر، للقراءة فقط، بواجهة عربية.">
+<meta property="og:description" content="استرجع ملفاتك المحذوفة دون أن تخاطر بما تبقّى منها.">
 <meta property="og:image" content="https://almhdy24.github.io/athar/screenshots/08-ready-to-recover.png">
 <link rel="icon" href="favicon.ico">
 <link rel="alternate" hreflang="en" href="en.html">
@@ -17,61 +17,65 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><img src="logo.png" alt="">أثر</a>
-  <nav><a href="./" aria-current="page">الرئيسية</a><a href="guide.html">دليل الاستخدام</a><a href="guide.html#faq">أسئلة شائعة</a><a href="https://github.com/almhdy24/athar">GitHub</a><a href="en.html" lang="en">English</a></nav>
+  <nav><a href="./" aria-current="page">الرئيسية</a><a href="guide.html">دليل الاستخدام</a><a href="guide.html#faq">أسئلة تتكرر</a><a href="https://github.com/almhdy24/athar">GitHub</a><a href="en.html" lang="en">English</a></nav>
 </div></header>
 
 <main>
 <div class="hero wrap">
   <img class="mark" src="logo.png" alt="شعار أثر">
   <h1>أثر</h1>
-  <p class="lead">استرجع ملفاتك المحذوفة على Windows بأمان. مجاني، مفتوح المصدر، يقرأ القرص <strong>للقراءة فقط</strong>، ويخبرك بصدق ما الذي يمكن استرجاعه.</p>
+  <p class="lead">حذفتَ ملفاً بالخطأ؟ أثر يبحث عمّا بقي منه على قرصك، دون أن يكتب عليه حرفاً، ويخبرك بصدق: هل يمكن إنقاذه أم لا.</p>
   <div class="btns">
-    <a class="btn primary" data-dl="dl-setup" href="https://github.com/almhdy24/athar/releases/latest">تنزيل المثبّت <span class="small" style="color:#d8eef7">(<span class="mb">Setup</span>)</span></a>
-    <a class="btn" data-dl="dl-exe" href="https://github.com/almhdy24/athar/releases/latest">نسخة محمولة Athar.exe</a>
+    <a class="btn primary" data-dl="dl-setup" href="https://github.com/almhdy24/athar/releases/latest">نزّل أثر مجاناً</a>
+    <a class="btn" data-dl="dl-exe" href="https://github.com/almhdy24/athar/releases/latest">النسخة المحمولة</a>
   </div>
-  <p class="small">الإصدار <span data-version>1.0</span> · Windows 10 (1607+) / 11 · 64-بت · <a href="guide.html#install">كيف أتحقق من الملف؟</a></p>
-  <img class="shot" src="screenshots/08-ready-to-recover.png" alt="لقطة من أثر: قائمة الملفات المحذوفة مع فرصة الاستعادة ومعاينة الصورة" width="1100">
+  <p class="small">الإصدار <span data-version>1.0</span> · لـ Windows 10 و11 (64-بت) · مجاني ومفتوح المصدر · <a href="guide.html#install">أيّ النسختين أختار؟</a></p>
+  <img class="shot" src="screenshots/08-ready-to-recover.png" alt="واجهة أثر: قائمة الملفات المحذوفة ومعاينة صورة قبل استرجاعها" width="1100">
 </div>
+
+<section><div class="wrap">
+  <div class="note info"><strong>حذفت ملفاً مهماً للتو؟</strong> توقّف عن استخدام ذلك القرص الآن. لا تنزّل عليه شيئاً ولا تحفظ فيه ملفات جديدة، فالمكان الذي كان يشغله ملفك صار متاحاً، وأي ملف جديد قد يأخذه. وإن كان الملف على القرص C: فشغّل النسخة المحمولة من فلاشة.</div>
+</div></section>
 
 <section><div class="wrap">
   <h2>لماذا أثر؟</h2>
   <div class="grid">
-    <div class="card"><h3>آمن أولاً</h3><p>يفتح القرص المصدر للقراءة فقط، ويرفض الحفظ على نفس القرص الذي تسترجع منه حتى لا تمحو ملفك بيدك.</p></div>
-    <div class="card"><h3>بأسمائها ومجلداتها</h3><p>على أقراص NTFS يقرأ فهرس الملفات (MFT) فيعيد الملفات بأسمائها الأصلية ومجلداتها وتواريخها، بما فيها الأسماء العربية.</p></div>
-    <div class="card"><h3>صادق</h3><p>لكل ملف تقدير لفرصة الاستعادة مبني على حالة القطاعات الفعلية، وبعد الاستعادة يتحقق من كل ملف: موثّق، أو غير موثّق، أو مشكوك فيه، أو فشل.</p></div>
-    <div class="card"><h3>فحص عميق</h3><p>عندما يضيع الفهرس يبحث في المساحة الفارغة عن الصور والمستندات والفيديو بالمحتوى: JPEG وPNG وPDF وDOCX/XLSX/PPTX وMP4 و7z وSQLite وBMP.</p></div>
-    <div class="card"><h3>للأقراص المتعبة</h3><p>انسخ القرص الضعيف إلى ملف مرة واحدة (مع خريطة للقطاعات التالفة)، ثم افحص النسخة بلا إجهاد للقرص.</p></div>
-    <div class="card"><h3>عربي من الأساس</h3><p>واجهة عربية من اليمين لليسار بخط IBM Plex Sans Arabic، بلغة بسيطة بلا مصطلحات تقنية.</p></div>
+    <div class="card"><h3>لا يمسّ قرصك</h3><p>يقرأ القرص ولا يكتب عليه شيئاً، ويرفض أن تحفظ ما تسترجعه على القرص نفسه. فلا تمحو ملفك وأنت تحاول إنقاذه.</p></div>
+    <div class="card"><h3>يعيد الأسماء كما كانت</h3><p>على أقراص NTFS، وهي أغلب أقراص Windows، يعود الملف باسمه ومجلده وتاريخه، حتى لو كان الاسم عربياً. لا آلاف الملفات المرقّمة.</p></div>
+    <div class="card"><h3>يصدُقك القول</h3><p>بجانب كل ملف تقدير لحظوظه مبنيّ على ما يجده فعلاً على القرص. وبعد الاسترجاع يفحص كل ملف ويقول لك أيّها سليم وأيّها يحتاج أن تفتحه بنفسك.</p></div>
+    <div class="card"><h3>يبحث حيث لا يبحث غيره</h3><p>إن تلف فهرس الملفات أو هيّأت الفلاشة، فالفحص العميق يمسح المساحة الفارغة ويتعرّف على الصور والمستندات والفيديو من محتواها.</p></div>
+    <div class="card"><h3>يرفق بالأقراص المتعبة</h3><p>قرص بطيء أو يصدر أصواتاً؟ انسخه إلى ملف مرة واحدة، ثم افحص النسخة كما تشاء دون أن تُجهد القرص الأصلي.</p></div>
+    <div class="card"><h3>عربي من الأساس</h3><p>صُمّم بالعربية من أول سطر، بلغة واضحة بلا مصطلحات تقنية، لا ترجمة ملصقة على برنامج أجنبي.</p></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
-  <h2>أربع خطوات</h2>
+  <h2>أربع خطوات، لا أكثر</h2>
   <div class="gallery">
-    <figure><img src="screenshots/01-choose-source.png" alt="اختيار القرص" loading="lazy"><figcaption>١. اختر القرص أو الفلاشة التي كان الملف عليها.</figcaption></figure>
-    <figure><img src="screenshots/04-filter-images.png" alt="النتائج مع معاينة" loading="lazy"><figcaption>٢–٣. افحص، ثم صفِّ النتائج حسب النوع وعاين الصور قبل استعادتها.</figcaption></figure>
-    <figure><img src="screenshots/08-ready-to-recover.png" alt="جاهز للاستعادة" loading="lazy"><figcaption>٤. حدّد الملفات واختر مجلداً على قرص آخر.</figcaption></figure>
-    <figure><img src="screenshots/10-done.png" alt="انتهت الاستعادة" loading="lazy"><figcaption>ملخص صادق: كم ملفاً تحقق منه أثر، وكم يحتاج أن تفتحه بنفسك.</figcaption></figure>
+    <figure><img src="screenshots/01-choose-source.png" alt="اختيار القرص" loading="lazy"><figcaption><strong>اختر القرص</strong> الذي كان عليه الملف، واضغط «افحص».</figcaption></figure>
+    <figure><img src="screenshots/04-filter-images.png" alt="النتائج مع معاينة صورة" loading="lazy"><figcaption><strong>ابحث عن ملفك</strong> بالاسم أو بالنوع، وعاين الصور قبل أن تقرر.</figcaption></figure>
+    <figure><img src="screenshots/08-ready-to-recover.png" alt="اختيار الملفات ومكان الحفظ" loading="lazy"><figcaption><strong>علّم ما تريد</strong>، واختر مجلداً على قرص آخر.</figcaption></figure>
+    <figure><img src="screenshots/10-done.png" alt="انتهى الاسترجاع" loading="lazy"><figcaption><strong>اطمئن على النتيجة</strong>: كم ملفاً عاد سليماً، وكم ملفاً يحتاج أن تتأكد منه.</figcaption></figure>
   </div>
-  <p class="small">اللقطات حقيقية: يلتقطها نظام البناء تلقائياً من البرنامج نفسه وهو يفحص صورة قرص NTFS حقيقية حُذفت منها ملفات، ثم يسترجعها. <a href="guide.html">الدليل الكامل ←</a></p>
+  <p class="small">هذه لقطات حقيقية من البرنامج، لا تصاميم توضيحية. تُلتقط تلقائياً مع كل تحديث، أثناء فحص قرص اختبار حُذفت منه ملفات ثم استرجاعها. <a href="guide.html">اقرأ الدليل كاملاً ←</a></p>
 </div></section>
 
 <section><div class="wrap">
-  <h2>بصراحة: حدود الإصدار 1.0</h2>
+  <h2>ما لا يستطيعه أثر (حتى الآن)</h2>
   <div class="note">
     <ul class="check cross">
-      <li><strong>لا يضمن استرجاع كل شيء.</strong> بعد TRIM على أقراص SSD أو بعد الكتابة فوق المساحة قد يكون الملف ضائعاً فعلاً، وأثر سيقول لك ذلك.</li>
-      <li><strong>NTFS فقط</strong> للاسترجاع بالأسماء. FAT32/exFAT وغيرها: الفحص العميق فقط (بدون أسماء أصلية).</li>
-      <li><strong>غير موقّع رقمياً</strong>؛ قد يحذّر SmartScreen أو مضاد الفيروسات. <a href="guide.html#smartscreen">ماذا أفعل؟</a></li>
-      <li><strong>أول إصدار</strong>: جرّبه على بيانات غير مهمة أولاً قبل الاعتماد عليه في ملفات حرجة.</li>
+      <li><strong>لا أحد يضمن استرجاع كل شيء.</strong> أقراص SSD الحديثة تمحو المحذوف فعلياً بعد وقت قصير، وما كُتب فوقه لا يعود. في هذه الحالة سيقول لك أثر إن الملف ضاع، بدل أن يعطيك ملفاً فارغاً.</li>
+      <li><strong>الأسماء الأصلية لأقراص NTFS فقط</strong> في هذا الإصدار. على FAT32 وexFAT (الفلاشات وبطاقات الذاكرة غالباً) يعمل الفحص العميق، فتعود الملفات بلا أسمائها.</li>
+      <li><strong>البرنامج غير موقّع رقمياً بعد</strong>، فقد يحذّرك Windows عند تشغيله أول مرة. <a href="guide.html#smartscreen">ماذا أفعل؟</a></li>
+      <li><strong>هذا إصدار مبكر.</strong> جرّبه أولاً على فلاشة فيها ملفات لا تهمّك، قبل أن تعتمد عليه في ما يهمّك.</li>
     </ul>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <span>© 2026 <a href="https://almhdy24.com">Elmahdi Dev</a> · رخصة MIT · الخط: IBM Plex Sans Arabic (OFL)</span>
-  <span><a href="https://github.com/almhdy24/athar">المصدر</a> · <a href="https://github.com/almhdy24/athar/issues">أبلغ عن مشكلة</a> · <a href="https://github.com/almhdy24/athar/releases">كل الإصدارات</a></span>
+  <span>صُنع بعناية في <a href="https://almhdy24.com">Elmahdi Dev</a> · رخصة MIT · الخط: IBM Plex Sans Arabic</span>
+  <span><a href="https://github.com/almhdy24/athar">الشيفرة المصدرية</a> · <a href="https://github.com/almhdy24/athar/issues">أبلغ عن مشكلة</a> · <a href="https://github.com/almhdy24/athar/releases">كل الإصدارات</a></span>
 </div></footer>
 <script src="release.js"></script>
 </body>
