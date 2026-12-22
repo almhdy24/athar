@@ -7,8 +7,37 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  build:
+  # Core + CLI on Linux: unit tests, then end-to-end recovery from REAL NTFS images (mkntfs + ntfs-3g),
+  # checked against SHA-256 hashes recorded by Python before deletion.
+  e2e-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tools for fixtures
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ntfs-3g ffmpeg
+          python -m pip install -q pillow py7zr
+      - name: Build (Release)
+        run: |
+          dotnet build tests/Athar.Tests/Athar.Tests.csproj -c Release
+          dotnet build src/Athar.Cli/Athar.Cli.csproj -c Release
+      - name: Unit tests
+        run: dotnet tests/Athar.Tests/bin/Release/net8.0/Athar.Tests.dll
+      - name: End-to-end (real NTFS images, needs root for loop mounts)
+        run: sudo env "PATH=$PATH" "DOTNET_ROOT=$DOTNET_ROOT" "$(which python)" tools/run_e2e.py "$RUNNER_TEMP/athar_e2e"
+
+  windows:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,12 +46,24 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
+      - name: Version
+        id: ver
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF -like 'refs/tags/v*') { $v = $env:GITHUB_REF_NAME.Substring(1) }
+          else { $v = "0.0.$env:GITHUB_RUN_NUMBER" }
+          $num = ($v -split '[-+]')[0]
+          if ($num -notmatch '^\d+\.\d+\.\d+$') { throw "Tag must look like v1.2.3 (got $v)" }
+          "version=$v" >> $env:GITHUB_OUTPUT
+          "numeric=$num" >> $env:GITHUB_OUTPUT
+          Write-Host "Version $v (numeric $num)"
+
       - name: Restore
         run: dotnet restore src/Athar.App/Athar.App.csproj
 
       - name: Build everything (Release)
         run: |
-          dotnet build src/Athar.App/Athar.App.csproj -c Release --no-restore
+          dotnet build src/Athar.App/Athar.App.csproj -c Release --no-restore -p:Version=${{ steps.ver.outputs.version }}
           dotnet build tests/Athar.Tests/Athar.Tests.csproj -c Release
           dotnet build src/Athar.Cli/Athar.Cli.csproj -c Release
 
@@ -33,24 +74,73 @@ jobs:
         run: >
           dotnet publish src/Athar.App/Athar.App.csproj -c Release -r win-x64 --self-contained true
           -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
-          -p:DebugType=none -o publish
+          -p:DebugType=none -p:Version=${{ steps.ver.outputs.version }} -o publish
 
-      - name: Checksum
+      - name: Inno Setup
         shell: pwsh
         run: |
-          Get-FileHash publish/Athar.exe -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  Athar.exe" } | Set-Content publish/Athar.exe.sha256
+          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
+          if (-not $iscc) {
+            $cand = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+            $iscc = $cand | Where-Object { Test-Path $_ } | Select-Object -First 1
+          }
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          }
+          & $iscc "/DAppVersion=${{ steps.ver.outputs.version }}" "/DNumVersion=${{ steps.ver.outputs.numeric }}" "/DSourceExe=..\publish\Athar.exe" installer\athar.iss
+          if ($LASTEXITCODE -ne 0) { throw "iscc failed ($LASTEXITCODE)" }
+
+      - name: Collect + checksums
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item publish/Athar.exe dist/Athar.exe
+          Copy-Item "installer/Output/Athar-Setup-${{ steps.ver.outputs.version }}.exe" dist/
+          Push-Location dist
+          Get-ChildItem -File *.exe | Sort-Object Name | ForEach-Object {
+            "$((Get-FileHash $_.Name -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
+          } | Set-Content -Encoding ascii SHA256SUMS.txt
+          Get-Content SHA256SUMS.txt
+          Pop-Location
+
+      - name: Smoke test exe metadata
+        shell: pwsh
+        run: |
+          $fv = (Get-Item dist/Athar.exe).VersionInfo
+          Write-Host "Athar.exe ProductVersion=$($fv.ProductVersion) Company=$($fv.CompanyName)"
+          if ($fv.CompanyName -ne 'Elmahdi Dev') { throw 'unexpected CompanyName' }
+          if (-not $fv.ProductVersion.StartsWith('${{ steps.ver.outputs.version }}')) { throw 'version not stamped' }
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Athar-win-x64
-          path: |
-            publish/Athar.exe
-            publish/Athar.exe.sha256
+          name: Athar-${{ steps.ver.outputs.version }}-win-x64
+          path: dist/*
 
-      - name: Release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [e2e-linux, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
         with:
-          files: |
-            publish/Athar.exe
-            publish/Athar.exe.sha256
+          path: dist
+          merge-multiple: true
+      - name: Verify checksums
+        working-directory: dist
+        run: sha256sum -c SHA256SUMS.txt
+      - name: Release notes
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          sed -e "s/{{VERSION}}/$V/g" .github/release-notes.md > notes.md
+          cat notes.md
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" dist/Athar.exe "dist/Athar-Setup-$V.exe" dist/SHA256SUMS.txt \
+            --title "أثر Athar $V" --notes-file notes.md --verify-tag

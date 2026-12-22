@@ -1,4 +1,6 @@
 using System.ComponentModel;
+using System.Diagnostics;
+using System.Reflection;
 using System.Windows;
 using Athar.ViewModels;
 
@@ -13,6 +15,23 @@ public partial class MainWindow : Window
         InitializeComponent();
         _vm = new MainViewModel(new WindowsPlatform());
         DataContext = _vm;
+        VersionText.Text = "الإصدار " + AppVersion();
+    }
+
+    /// <summary>Product version without the "+commit" suffix the SDK appends to InformationalVersion.</summary>
+    private static string AppVersion()
+    {
+        string? v = typeof(MainWindow).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
+        if (string.IsNullOrEmpty(v)) v = typeof(MainWindow).Assembly.GetName().Version?.ToString(3) ?? "?";
+        int plus = v.IndexOf('+');
+        return plus >= 0 ? v[..plus] : v;
+    }
+
+    private void OnLinkNavigate(object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
+    {
+        try { Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true }); }
+        catch (Exception) { /* no browser registered; the address is visible in the UI */ }
+        e.Handled = true;
     }
 
     protected override void OnClosing(CancelEventArgs e)

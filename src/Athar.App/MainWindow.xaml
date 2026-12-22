@@ -4,6 +4,7 @@
         xmlns:local="clr-namespace:Athar.App"
         Title="أثر — استرجاع الملفات المحذوفة" Width="1120" Height="740" MinWidth="900" MinHeight="620"
         WindowStartupLocation="CenterScreen"
+        Icon="pack://application:,,,/Assets/Athar.ico"
         Style="{StaticResource {x:Type Window}}">
   <Window.Resources>
     <local:StepToVisibility x:Key="StepVis"/>
@@ -24,10 +25,26 @@
 
     <!-- Header -->
     <StackPanel Grid.Row="0" Margin="0,0,0,14">
-      <StackPanel Orientation="Horizontal">
-        <TextBlock Text="أثر" Style="{StaticResource H1}" Foreground="{StaticResource Accent}" Margin="0,0,14,0"/>
-        <TextBlock Text="استرجع ملفاتك المحذوفة بأمان" Style="{StaticResource Muted}" VerticalAlignment="Center" FontSize="16"/>
-      </StackPanel>
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal">
+          <Image Source="pack://application:,,,/Assets/logo-64.png" Width="40" Height="40" Margin="0,0,12,0"
+                 VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="شعار أثر"/>
+          <TextBlock Text="أثر" Style="{StaticResource H1}" Foreground="{StaticResource Accent}" Margin="0,0,14,0" VerticalAlignment="Center"/>
+          <TextBlock Text="استرجع ملفاتك المحذوفة بأمان" Style="{StaticResource Muted}" VerticalAlignment="Center" FontSize="16"/>
+        </StackPanel>
+        <!-- About: version, publisher, site -->
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" AutomationProperties.Name="حول البرنامج">
+          <TextBlock x:Name="VersionText" Style="{StaticResource Muted}" FontSize="13" HorizontalAlignment="Left"/>
+          <TextBlock FontSize="13" HorizontalAlignment="Left" Style="{StaticResource Muted}">
+            <Run Text="Elmahdi Dev"/><Run Text=" · "/><Hyperlink NavigateUri="https://almhdy24.com" RequestNavigate="OnLinkNavigate"
+                       Foreground="{StaticResource Accent}" ToolTip="https://almhdy24.com"><Run Text="almhdy24.com"/></Hyperlink>
+          </TextBlock>
+        </StackPanel>
+      </Grid>
       <StackPanel Orientation="Horizontal" Margin="0,10,0,0" AutomationProperties.Name="خطوات العمل">
         <StackPanel Orientation="Horizontal" Margin="0,0,22,0">
           <Border Width="28" Height="28" CornerRadius="14" Background="{Binding StepNumber, Converter={StaticResource StepBrush}, ConverterParameter=1}">

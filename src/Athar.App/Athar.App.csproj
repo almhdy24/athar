@@ -10,7 +10,11 @@
     <RootNamespace>Athar.App</RootNamespace>
     <AssemblyName>Athar</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Athar.ico</ApplicationIcon>
+    <!-- CI overrides this from the git tag: -p:Version=x.y.z -->
     <Version>1.0.0</Version>
+    <Copyright>Copyright (c) 2026 Elmahdi Dev</Copyright>
+    <Description>Athar: safe, read-only deleted-file recovery for Windows</Description>
     <Company>Elmahdi Dev</Company>
     <Product>Athar</Product>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
@@ -21,5 +25,7 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Fonts\*.ttf" />
+    <Resource Include="Assets\Athar.ico" />
+    <Resource Include="Assets\logo-64.png" />
   </ItemGroup>
 </Project>

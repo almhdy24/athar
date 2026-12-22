@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">أثر — Athar (Elmahdi Dev)</title>
+  <!-- Mark: the letter ث (heart of the word أثر). Its bowl holds what was lost; its three dots are the traces left behind. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0E7FB0"/>
+      <stop offset="1" stop-color="#0B6E99"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="url(#bg)"/>
+  <g transform="translate(0,16)">
+  <!-- body of the letter (shared with tools/make_icons.py) -->
+  <path d="M198 100 C204 180 52 188 58 124" fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round"/>
+  <!-- three dots: the traces -->
+  <circle cx="108" cy="92" r="14" fill="#FFFFFF"/>
+  <circle cx="148" cy="92" r="14" fill="#FFFFFF"/>
+  <circle cx="128" cy="56" r="14" fill="#9ED8F0"/>
+  </g>
+</svg>
