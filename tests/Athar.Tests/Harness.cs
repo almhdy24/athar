@@ -26,7 +26,7 @@ internal static class T
         return fail == 0 ? 0 : 1;
     }
 
-    public static void True(bool cond, string msg = "expected true") { if (!cond) throw new AssertException(msg); }
+    public static void True([System.Diagnostics.CodeAnalysis.DoesNotReturnIf(false)] bool cond, string? msg = "expected true") { if (!cond) throw new AssertException(msg ?? "expected true"); }
     public static void False(bool cond, string msg = "expected false") { if (cond) throw new AssertException(msg); }
     public static void Eq<TV>(TV expected, TV actual, string? what = null)
     {
