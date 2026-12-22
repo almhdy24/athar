@@ -134,11 +134,6 @@ public partial class MainWindow
     {
         UpdateLayout();
         var root = (FrameworkElement)VisualTreeHelper.GetChild(this, 0);
-        // CI screens are 1024x768, which clamps the window; lay the client area out at a typical laptop size instead.
-        var size = new Size(1280, 800);
-        root.Measure(size);
-        root.Arrange(new Rect(size));
-        root.UpdateLayout();
         const double scale = 1.5;
         int w = (int)Math.Ceiling(root.ActualWidth * scale), h = (int)Math.Ceiling(root.ActualHeight * scale);
         var rtb = new RenderTargetBitmap(w, h, 96 * scale, 96 * scale, PixelFormats.Pbgra32);
