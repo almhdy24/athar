@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل استخدام أثر</title>
+<meta name="description" content="دليل أثر خطوة بخطوة: التثبيت، الفحص، فهم فرصة الاستعادة، الفحص العميق، نسخ القرص، والأسئلة الشائعة.">
+<link rel="icon" href="favicon.ico">
+<link rel="alternate" hreflang="en" href="en.html#guide">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="logo.png" alt="">أثر</a>
+  <nav><a href="./">الرئيسية</a><a href="guide.html" aria-current="page">دليل الاستخدام</a><a href="#faq">أسئلة شائعة</a><a href="https://github.com/almhdy24/athar">GitHub</a><a href="en.html#guide" lang="en">English</a></nav>
+</div></header>
+
+<main class="wrap">
+<section>
+  <h1>دليل استخدام أثر</h1>
+  <div class="note info"><strong>أهم قاعدة:</strong> توقّف فوراً عن استخدام القرص الذي حُذف منه الملف. لا تثبّت أثر ولا تحفظ أي شيء عليه. كل كتابة جديدة قد تمحو ملفك نهائياً.</div>
+  <h3>المحتويات</h3>
+  <ol class="toc">
+    <li><a href="#before">قبل أن تبدأ</a></li>
+    <li><a href="#install">التنزيل والتثبيت</a></li>
+    <li><a href="#smartscreen">تحذير SmartScreen</a></li>
+    <li><a href="#step1">الخطوة ١: اختر المكان</a></li>
+    <li><a href="#step2">الخطوة ٢: الفحص</a></li>
+    <li><a href="#step3">الخطوة ٣: النتائج</a></li>
+    <li><a href="#chance">فهم «فرصة الاستعادة»</a></li>
+    <li><a href="#deep">الفحص العميق</a></li>
+    <li><a href="#step4">الخطوة ٤: الاستعادة</a></li>
+    <li><a href="#verify">حالات التحقق والتقرير</a></li>
+    <li><a href="#image">نسخ قرص تالف إلى ملف</a></li>
+    <li><a href="#faq">أسئلة شائعة</a></li>
+    <li><a href="#advanced">للمتقدمين: سطر الأوامر والبناء</a></li>
+  </ol>
+</section>
+
+<section id="before">
+  <h2>قبل أن تبدأ</h2>
+  <ol>
+    <li><strong>افتح سلة المحذوفات أولاً.</strong> قد يكون ملفك هناك، واستعادته منها أسرع وأضمن.</li>
+    <li><strong>جهّز مكاناً آخر للحفظ:</strong> فلاشة أو قرص خارجي أو قرص داخلي آخر. أثر يرفض الحفظ على نفس القرص الذي تسترجع منه.</li>
+    <li><strong>إذا كان الملف على قرص النظام (C:)</strong>: الأفضل تشغيل النسخة المحمولة <code>Athar.exe</code> من فلاشة بدلاً من تثبيت أي برنامج على C:.</li>
+    <li><strong>إذا كان القرص يصدر أصواتاً أو بطيئاً جداً</strong>: انسخه إلى ملف أولاً (<a href="#image">انظر هنا</a>) ولا تكرّر الفحص عليه.</li>
+  </ol>
+</section>
+
+<section id="install">
+  <h2>التنزيل والتثبيت</h2>
+  <p>من <a href="https://github.com/almhdy24/athar/releases/latest">صفحة أحدث إصدار</a> اختر أحد الملفين:</p>
+  <div class="tbl"><table>
+    <tr><th>الملف</th><th>متى تستخدمه</th></tr>
+    <tr><td><a data-dl="dl-setup" href="https://github.com/almhdy24/athar/releases/latest"><code>Athar-Setup-x.y.z.exe</code></a></td><td>للاستخدام المعتاد. يثبّت في Program Files، ويضيف اختصاراً في قائمة ابدأ (واختصاراً اختيارياً على سطح المكتب)، ويمكن إزالته من «التطبيقات» في الإعدادات. المعالج بالعربية أو الإنجليزية.</td></tr>
+    <tr><td><a data-dl="dl-exe" href="https://github.com/almhdy24/athar/releases/latest"><code>Athar.exe</code></a></td><td>نسخة محمولة لا تحتاج تثبيتاً ولا .NET. الأفضل عندما يكون الملف المحذوف على قرص C: — ضعها على فلاشة وشغّلها من هناك.</td></tr>
+  </table></div>
+  <p>يحتاج أثر صلاحيات المسؤول لقراءة القرص مباشرة، لذلك سيظهر طلب «التحكم في حساب المستخدم» (UAC) عند تشغيله.</p>
+  <h3>التحقق من سلامة الملف (اختياري، مستحسن)</h3>
+  <p>نزّل <a data-dl="dl-sums" href="https://github.com/almhdy24/athar/releases/latest"><code>SHA256SUMS.txt</code></a> وقارن البصمة بما يُخرجه هذا الأمر في PowerShell:</p>
+<pre>Get-FileHash .\Athar.exe -Algorithm SHA256</pre>
+  <p>يجب أن تتطابق السلسلة مع السطر المقابل في الملف (بغض النظر عن حالة الأحرف).</p>
+</section>
+
+<section id="smartscreen">
+  <h2>تحذير SmartScreen أو مضاد الفيروسات</h2>
+  <p>أثر <strong>غير موقّع رقمياً</strong> بعد، ويقرأ الأقراص مباشرة، لذلك قد يعرض Windows رسالة «Windows protected your PC». بعد التحقق من البصمة أعلاه: اضغط <strong>More info / مزيد من المعلومات</strong> ثم <strong>Run anyway / التشغيل على أي حال</strong>. الشيفرة المصدرية كاملة على GitHub، والملفات تُبنى علناً على GitHub Actions.</p>
+</section>
+
+<section id="step1">
+  <h2>الخطوة ١: اختر المكان</h2>
+  <figure><img src="screenshots/01-choose-source.png" alt="شاشة اختيار القرص" loading="lazy"><figcaption>قائمة الأقراص مع نوع نظام الملفات والحجم، وتنبيه خاص بقرص النظام.</figcaption></figure>
+  <ul>
+    <li>اضغط <strong>افحص</strong> بجانب القرص أو الفلاشة التي كان الملف عليها.</li>
+    <li>إذا لم يظهر القرص (فلاشة وُصلت للتو) اضغط <strong>تحديث القائمة</strong>.</li>
+    <li><strong>فتح نسخة قرص</strong>: لفحص ملف نسخة (<code>.img</code> / <code>.dd</code> / <code>.raw</code>) بدلاً من قرص.</li>
+    <li>ملاحظات القرص: «قرص النظام» تنبيه بالحذر، و«يدعم الفحص العميق فقط» تعني أن القرص ليس NTFS.</li>
+  </ul>
+</section>
+
+<section id="step2">
+  <h2>الخطوة ٢: الفحص</h2>
+  <p>على أقراص NTFS يقرأ أثر فهرس الملفات أولاً (سريع غالباً، ثوانٍ إلى دقائق)، ثم يتحقق من حالة القطاعات لكل ملف ليقدّر فرصة استعادته. يمكنك <strong>الإلغاء</strong> في أي وقت. لا يكتب أثر أي شيء على القرص أثناء الفحص.</p>
+</section>
+
+<section id="step3">
+  <h2>الخطوة ٣: النتائج</h2>
+  <figure><img src="screenshots/03-results.png" alt="شاشة النتائج" loading="lazy"><figcaption>الملفات المحذوفة بأسمائها وفرصة استعادتها وحجمها وتاريخها ومجلدها الأصلي.</figcaption></figure>
+  <ul>
+    <li><strong>البحث</strong>: اكتب جزءاً من اسم الملف أو المجلد.</li>
+    <li><strong>النوع</strong> (يمين الشاشة): صور، مستندات، فيديو، صوتيات، ملفات مضغوطة، أخرى، مع عدد كل نوع.</li>
+    <li><strong>فلتر الفرصة</strong>: الكل (ما عدا الضائعة) / متوسطة أو أعلى / عالية فقط.</li>
+    <li><strong>الترتيب</strong>: اضغط على عنوان العمود (الاسم، الفرصة، الحجم، التاريخ).</li>
+    <li><strong>المعاينة</strong>: اختر صورة لتراها قبل استعادتها.</li>
+  </ul>
+  <figure><img src="screenshots/04-filter-images.png" alt="تصفية الصور ومعاينتها" loading="lazy"><figcaption>تصفية النتائج على «صور» ومعاينة الصورة المختارة.</figcaption></figure>
+  <p><strong>إظهار كل شيء</strong> يعرض أيضاً ملفات النظام المؤقتة والملفات الضائعة (المخفية افتراضياً حتى لا تزدحم القائمة).</p>
+  <figure><img src="screenshots/07-show-everything.png" alt="إظهار كل شيء" loading="lazy"><figcaption>مع «إظهار كل شيء» تظهر عناصر إضافية كانت مخفية.</figcaption></figure>
+</section>
+
+<section id="chance">
+  <h2>فهم «فرصة الاستعادة»</h2>
+  <p>التقدير مبني على حالة القطاعات الفعلية على القرص، لا على تخمين. الرمز يرافق اللون دائماً حتى لا يعتمد المعنى على اللون وحده.</p>
+  <div class="tbl"><table>
+    <tr><th>الفرصة</th><th>المعنى</th></tr>
+    <tr><td class="chance c-high">● عالية</td><td>مساحة الملف ما زالت فارغة ومحتواه يبدو سليماً، أو الملف صغير ومحفوظ داخل فهرس الملفات نفسه.</td></tr>
+    <tr><td class="chance c-med">◐ متوسطة</td><td>المساحة فارغة لكن لا يمكن التأكد من المحتوى قبل الاستعادة.</td></tr>
+    <tr><td class="chance c-low">▲ ضعيفة</td><td>جزء من مساحة الملف استُخدم لملفات أخرى؛ قد يخرج تالفاً جزئياً.</td></tr>
+    <tr><td class="chance c-lost">✕ ضائع</td><td>كُتب فوقه معظمه أو كله، أو هو مضغوط/مشفّر بطريقة لا يدعمها هذا الإصدار. مخفي افتراضياً.</td></tr>
+  </table></div>
+  <p>مرّر الفأرة فوق الفرصة لترى السبب بالتفصيل.</p>
+</section>
+
+<section id="deep">
+  <h2>الفحص العميق</h2>
+  <p>إذا لم تجد ملفك اضغط <strong>فحص عميق</strong>. يبحث أثر في المساحة الفارغة عن بدايات الملفات المعروفة ويستخرجها بالمحتوى: JPEG، PNG، PDF، ZIP/DOCX/XLSX/PPTX، MP4/MOV، 7z، SQLite، BMP. هذا الفحص أبطأ (يقرأ القرص كاملاً)، ونتائجه <strong>بلا أسماء أصلية</strong>، وتُحفظ في مجلد <code>ملفات_بدون_أسماء</code>.</p>
+  <figure><img src="screenshots/06-after-deep-scan.png" alt="بعد الفحص العميق" loading="lazy"><figcaption>النتائج بعد انتهاء الفحص العميق.</figcaption></figure>
+  <p>على الأقراص غير NTFS (FAT32 / exFAT …) يعمل الفحص العميق مباشرة لأنه الطريقة الوحيدة المتاحة في الإصدار 1.0. حدّ معروف: النحت يستخرج الملفات المتصلة فقط؛ الملف المجزّأ قد يخرج ناقصاً ويوصف بأنه مشكوك فيه.</p>
+</section>
+
+<section id="step4">
+  <h2>الخطوة ٤: الاستعادة</h2>
+  <ol>
+    <li>علّم الملفات بمربع الاختيار، أو اضغط <strong>تحديد الظاهر</strong> لتحديد كل ما يظهر بعد التصفية.</li>
+    <li>اضغط <strong>تصفّح…</strong> واختر مجلداً <strong>على قرص آخر</strong>. يتحقق أثر من المكان والمساحة المتاحة ويعرض «مكان الحفظ مناسب» باللون الأخضر.</li>
+    <li>اضغط <strong>استعد الملفات المحددة</strong>.</li>
+  </ol>
+  <figure><img src="screenshots/08-ready-to-recover.png" alt="جاهز للاستعادة" loading="lazy"><figcaption>14 ملفاً محدداً، ومجلد الحفظ على قرص آخر.</figcaption></figure>
+  <p>يُنشئ أثر مجلداً جديداً باسم <code>Athar_سنة شهر يوم_ساعة دقيقة</code> ويعيد بناء المجلدات الأصلية داخله، ولا يكتب فوق أي ملف موجود.</p>
+</section>
+
+<section id="verify">
+  <h2>حالات التحقق والتقرير</h2>
+  <figure><img src="screenshots/10-done.png" alt="انتهت الاستعادة" loading="lazy"><figcaption>ملخص ما بعد الاستعادة.</figcaption></figure>
+  <div class="tbl"><table>
+    <tr><th>الحالة</th><th>المعنى</th><th>ماذا أفعل؟</th></tr>
+    <tr><td>تم التحقق منها (موثّق)</td><td>تحقق أثر من بنية الملف (مثلاً صورة كاملة، أرشيف سليم).</td><td>لا شيء.</td></tr>
+    <tr><td>بدون تحقق</td><td>لا توجد طريقة تحقق لهذا النوع (نص عادي مثلاً).</td><td>افتحه وتأكد.</td></tr>
+    <tr><td>مشكوك فيها</td><td>جزء من الملف كُتب عليه بعد الحذف، أو خريطة الملف ناقصة، أو البنية غير سليمة.</td><td>افتحه؛ قد يكون تالفاً جزئياً.</td></tr>
+    <tr><td>فشلت</td><td>تعذّرت الاستعادة (قراءة أو كتابة).</td><td>راجع السبب في التقرير.</td></tr>
+  </table></div>
+  <p>التقرير <code>أثر_تقرير.csv</code> داخل مجلد الاستعادة يذكر لكل ملف: المسار الأصلي، مكان الحفظ، الحالة، والسبب. يفتح في Excel مباشرة.</p>
+</section>
+
+<section id="image">
+  <h2>نسخ قرص تالف إلى ملف</h2>
+  <p>للأقراص التي تصدر أصواتاً أو بطيئة جداً: اختر القرص ثم <strong>إنشاء نسخة من القرص</strong> واحفظ الملف على قرص آخر به مساحة تساوي حجم القرص. يقرأ أثر القرص مرة واحدة، ويتخطى القطاعات التالفة (يملؤها بأصفار) ويسجّلها في خريطة بجانب الملف. بعدها استخدم <strong>فتح نسخة قرص</strong> وافحص النسخة كما تشاء دون إجهاد القرص الأصلي.</p>
+</section>
+
+<section id="faq">
+  <h2>أسئلة شائعة</h2>
+  <h3>حذفت ملفاً من قرص SSD ولا يظهر أو يظهر «ضائع». لماذا؟</h3>
+  <p>أغلب أقراص SSD تنفّذ أمر TRIM بعد الحذف، فيمسح القرص البيانات فعلياً خلال وقت قصير. في هذه الحالة لا يستطيع أي برنامج استعادتها، وأثر يقول لك ذلك بدل أن يعطيك ملفات فارغة.</p>
+  <h3>هل يمكن الاستعادة بعد تهيئة (Format) الفلاشة؟</h3>
+  <p>بعد التهيئة السريعة غالباً يُنشأ فهرس جديد فارغ، فلا تظهر الأسماء القديمة. جرّب <strong>الفحص العميق</strong>: قد يجد الصور والمستندات بالمحتوى. التهيئة الكاملة تمحو البيانات عادةً.</p>
+  <h3>لماذا يرفض أثر الحفظ على نفس القرص؟</h3>
+  <p>لأن الملفات المستعادة قد تُكتب فوق الملفات التي ما زلت تحاول استعادتها. هذا قيد أمان مقصود، وإذا لم يستطع أثر التأكد من أن الوجهة على قرص مختلف فإنه يرفض أيضاً.</p>
+  <h3>هل يعدّل أثر شيئاً على القرص المصدر؟</h3>
+  <p>لا. يُفتح القرص بصلاحية قراءة فقط، ولا توجد في شيفرة القراءة أي دالة كتابة.</p>
+  <h3>رسالة «لا يمكن فتح القرص. شغّل البرنامج كمسؤول».</h3>
+  <p>انقر بالزر الأيمن على أثر واختر «تشغيل كمسؤول». البرنامج يطلب ذلك تلقائياً عادةً.</p>
+  <h3>القرص مشفّر بـ BitLocker.</h3>
+  <p>افتح قفله من Windows أولاً (أدخل كلمة المرور أو مفتاح الاسترداد)، ثم أعد المحاولة.</p>
+  <h3>الملف المستعاد لا يفتح.</h3>
+  <p>إذا كانت حالته «مشكوك فيها» فغالباً جزء منه كُتب عليه بعد الحذف. جرّب الفحص العميق، فقد يجد نسخة أخرى منه (مثلاً صورة مصغّرة أو نسخة قديمة).</p>
+  <h3>كيف أزيل أثر؟</h3>
+  <p>من الإعدادات ← التطبيقات ← «أثر (Athar)» ← إزالة التثبيت. النسخة المحمولة: احذف الملف فقط.</p>
+  <h3>وجدت مشكلة أو لدي اقتراح.</h3>
+  <p>افتح <a href="https://github.com/almhdy24/athar/issues">بلاغاً على GitHub</a> واذكر نوع القرص ونظام ملفاته وما حدث (بدون إرفاق ملفات خاصة).</p>
+</section>
+
+<section id="advanced">
+  <h2>للمتقدمين: سطر الأوامر والبناء</h2>
+  <p>أداة سطر الأوامر <code>athar</code> (في <code>src/Athar.Cli</code>) تستخدم نفس النواة، وتفيد للاختبار والأتمتة:</p>
+<pre>athar info    &lt;image|X:&gt;
+athar scan    &lt;image|X:&gt; [--deep] [--all]
+athar recover &lt;image|X:&gt; &lt;destination&gt; [--deep] [--all] [--ext=jpg,png] [--carved-only]
+athar image   &lt;image|X:&gt; &lt;output.img&gt;</pre>
+  <p>البناء من المصدر (Windows، .NET 8 SDK):</p>
+<pre>dotnet publish src/Athar.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish
+iscc /DAppVersion=1.0.0 /DNumVersion=1.0.0 installer\athar.iss</pre>
+  <p>الاختبارات (أي نظام):</p>
+<pre>dotnet build tests/Athar.Tests -c Release
+dotnet tests/Athar.Tests/bin/Release/net8.0/Athar.Tests.dll
+sudo python3 tools/run_e2e.py      # ntfs-3g + ffmpeg + pillow + py7zr</pre>
+  <p>كل دفعة إلى GitHub تُشغّل: اختبارات الوحدة، واختبارات شاملة على صور NTFS حقيقية مع مقارنة بصمات SHA-256، وبناء البرنامج والمثبّت، والتقاط لقطات الشاشة في هذا الدليل من البرنامج نفسه. التفاصيل في <a href="https://github.com/almhdy24/athar/blob/main/DESIGN.md">DESIGN.md</a>.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 <a href="https://almhdy24.com">Elmahdi Dev</a> · رخصة MIT · الخط: IBM Plex Sans Arabic (OFL)</span>
+  <span><a href="https://github.com/almhdy24/athar">المصدر</a> · <a href="https://github.com/almhdy24/athar/issues">أبلغ عن مشكلة</a> · <a href="./">الرئيسية</a></span>
+</div></footer>
+<script src="release.js"></script>
+</body>
+</html>

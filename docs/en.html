@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athar — deleted-file recovery for Windows</title>
+<meta name="description" content="Athar: free, open-source, read-only deleted-file recovery for Windows by Elmahdi Dev. NTFS recovery with original names, deep scan, honest verification.">
+<meta property="og:image" content="https://almhdy24.github.io/athar/screenshots/08-ready-to-recover.png">
+<link rel="icon" href="favicon.ico">
+<link rel="alternate" hreflang="ar" href="./">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body dir="ltr">
+<header class="top"><div class="wrap">
+  <a class="brand" href="en.html"><img src="logo.png" alt="">Athar <span lang="ar">أثر</span></a>
+  <nav><a href="#features">Features</a><a href="#guide">Guide</a><a href="#faq">FAQ</a><a href="https://github.com/almhdy24/athar">GitHub</a><a href="./" lang="ar">العربية</a></nav>
+</div></header>
+
+<main>
+<div class="hero wrap">
+  <img class="mark" src="logo.png" alt="Athar logo">
+  <h1>Athar</h1>
+  <p class="lead">Recover deleted files on Windows, safely. Free and open source, opens the source disk <strong>read-only</strong>, and tells you honestly what can be recovered.</p>
+  <div class="btns">
+    <a class="btn primary" data-dl="dl-setup" href="https://github.com/almhdy24/athar/releases/latest">Download installer</a>
+    <a class="btn" data-dl="dl-exe" href="https://github.com/almhdy24/athar/releases/latest">Portable Athar.exe</a>
+  </div>
+  <p class="small">Version <span data-version>1.0</span> · Windows 10 (1607+) / 11 · x64 · The interface is in Arabic (RTL).</p>
+  <img class="shot" src="screenshots/08-ready-to-recover.png" alt="Athar results list with recovery chance and image preview" width="1100">
+</div>
+
+<section id="features"><div class="wrap">
+  <h2>Features</h2>
+  <div class="grid">
+    <div class="card"><h3>Safe by design</h3><p>The source disk is opened read-only, and Athar refuses to save recovered files onto the disk being scanned (or anywhere it cannot prove is a different disk).</p></div>
+    <div class="card"><h3>Names and folders</h3><p>On NTFS it reads the MFT and restores files with original names (Arabic included), folders and timestamps.</p></div>
+    <div class="card"><h3>Honest</h3><p>Each file gets a recovery chance based on the actual cluster state; after recovery each file is verified: Verified, Unverified, Suspect or Failed.</p></div>
+    <div class="card"><h3>Deep scan</h3><p>Content carving of free space: JPEG, PNG, PDF, ZIP/DOCX/XLSX/PPTX, MP4/MOV, 7z, SQLite, BMP.</p></div>
+    <div class="card"><h3>Failing drives</h3><p>Image a weak disk once (with a bad-sector map) and scan the image instead.</p></div>
+    <div class="card"><h3>Open source</h3><p>MIT licensed. Built, tested (including end-to-end tests on real NTFS images) and released publicly on GitHub Actions.</p></div>
+  </div>
+</div></section>
+
+<section id="guide"><div class="wrap">
+  <h2>Quick guide</h2>
+  <div class="note info"><strong>Golden rule:</strong> stop using the disk the file was deleted from. Don't install anything on it or save anything to it. If the file was on C:, run the portable <code>Athar.exe</code> from a USB stick.</div>
+  <h3>1. Choose the disk</h3>
+  <figure><img src="screenshots/01-choose-source.png" alt="Choose a disk" loading="lazy"><figcaption>Disks with file system and size; the system drive gets a warning. Press «افحص» (Scan). «فتح نسخة قرص» opens a disk image instead.</figcaption></figure>
+  <h3>2–3. Scan and review results</h3>
+  <figure><img src="screenshots/04-filter-images.png" alt="Results filtered to images with preview" loading="lazy"><figcaption>Filter by type (the list on the right), search by name, filter by chance, sort by column, and preview images before recovering.</figcaption></figure>
+  <div class="tbl"><table>
+    <tr><th>Chance</th><th>Meaning</th></tr>
+    <tr><td class="chance c-high">● High</td><td>Clusters still free and content looks right, or a tiny file stored inside the MFT itself.</td></tr>
+    <tr><td class="chance c-med">◐ Medium</td><td>Clusters free, but content cannot be checked before recovery.</td></tr>
+    <tr><td class="chance c-low">▲ Low</td><td>Part of the file's space has been reused; it may come back damaged.</td></tr>
+    <tr><td class="chance c-lost">✕ Lost</td><td>Mostly/fully overwritten, or NTFS-compressed/encrypted (not supported in v1). Hidden by default.</td></tr>
+  </table></div>
+  <p>Didn't find your file? Press «فحص عميق» (Deep scan). It reads the whole disk and carves files by content; results have no original names and go to a <code>ملفات_بدون_أسماء</code> (unnamed files) folder.</p>
+  <h3>4. Recover</h3>
+  <figure><img src="screenshots/08-ready-to-recover.png" alt="Ready to recover" loading="lazy"><figcaption>Tick files (or «تحديد الظاهر», select visible), press «تصفّح…» to choose a folder on another disk, then «استعد الملفات المحددة».</figcaption></figure>
+  <figure><img src="screenshots/10-done.png" alt="Recovery summary" loading="lazy"><figcaption>Summary: Verified / Unverified (open and check) / Suspect (may be damaged) / Failed. A CSV report (<code>أثر_تقرير.csv</code>) lists each file's original path, status and reason.</figcaption></figure>
+  <h3>Verifying downloads</h3>
+<pre>Get-FileHash .\Athar.exe -Algorithm SHA256</pre>
+  <p>Compare with <a data-dl="dl-sums" href="https://github.com/almhdy24/athar/releases/latest"><code>SHA256SUMS.txt</code></a>. Athar is <strong>unsigned</strong>: if SmartScreen warns, choose <em>More info → Run anyway</em> after checking the hash.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Honest limitations &amp; FAQ</h2>
+  <ul class="check cross">
+    <li><strong>No guarantee.</strong> After TRIM on an SSD, or once space is overwritten, a file may truly be gone. Athar says so instead of handing you empty files.</li>
+    <li><strong>NTFS only</strong> for named recovery in v1.0. FAT32/exFAT and others: deep scan only. No ReFS; unlock BitLocker volumes first.</li>
+    <li><strong>Contiguous carving only</strong>: a fragmented file found by deep scan may be incomplete (marked Suspect).</li>
+    <li><strong>First release</strong>: try it on non-critical data first. The Windows-specific raw-disk reader is compiled and exercised on CI with disk images, but needs more real-hardware testing.</li>
+  </ul>
+  <p>Problems or ideas: <a href="https://github.com/almhdy24/athar/issues">open an issue</a>. Building from source and the CLI: see the <a href="https://github.com/almhdy24/athar#readme">README</a> and <a href="https://github.com/almhdy24/athar/blob/main/DESIGN.md">DESIGN.md</a>.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 <a href="https://almhdy24.com">Elmahdi Dev</a> · MIT License · Font: IBM Plex Sans Arabic (SIL OFL)</span>
+  <span><a href="https://github.com/almhdy24/athar">Source</a> · <a href="https://github.com/almhdy24/athar/issues">Issues</a> · <a href="https://github.com/almhdy24/athar/releases">All releases</a></span>
+</div></footer>
+<script src="release.js"></script>
+</body>
+</html>

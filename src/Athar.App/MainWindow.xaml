@@ -255,7 +255,7 @@
                       </DataTemplate>
                     </GridViewColumn.CellTemplate>
                   </GridViewColumn>
-                  <GridViewColumn Width="200">
+                  <GridViewColumn Width="190">
                     <GridViewColumnHeader Tag="Name" Content="الاسم"/>
                     <GridViewColumn.CellTemplate>
                       <DataTemplate><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/></DataTemplate>
@@ -277,13 +277,13 @@
                       <DataTemplate><TextBlock Text="{Binding SizeText}"/></DataTemplate>
                     </GridViewColumn.CellTemplate>
                   </GridViewColumn>
-                  <GridViewColumn Width="135">
+                  <GridViewColumn Width="155">
                     <GridViewColumnHeader Tag="Date" Content="التاريخ"/>
                     <GridViewColumn.CellTemplate>
                       <DataTemplate><TextBlock Text="{Binding DateText}" TextWrapping="NoWrap" FlowDirection="LeftToRight" HorizontalAlignment="Right"/></DataTemplate>
                     </GridViewColumn.CellTemplate>
                   </GridViewColumn>
-                  <GridViewColumn Width="150">
+                  <GridViewColumn Width="140">
                     <GridViewColumnHeader Content="المجلد الأصلي"/>
                     <GridViewColumn.CellTemplate>
                       <DataTemplate><TextBlock Text="{Binding FolderText}" TextTrimming="CharacterEllipsis" ToolTip="{Binding FolderText}" FlowDirection="LeftToRight" HorizontalAlignment="Right"/></DataTemplate>
